@@ -1,0 +1,14 @@
+# Dữ liệu khi chạy (có tên miền người dùng tự kiểm tra)
+data/
+*.tmp
+
+node_modules/
+.env
+.env.*
+
+# Cấu hình máy cục bộ
+.claude/
+
+.DS_Store
+Thumbs.db
+desktop.ini

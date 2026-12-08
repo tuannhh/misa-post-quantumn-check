@@ -1,0 +1,65 @@
+# Danh sách tên miền công khai dùng cho bảng xếp hạng (mỗi dòng 1 tên miền).
+# Chỉ bắt tay TLS như một trình duyệt bình thường, không quét lỗ hổng.
+
+# MISA
+misa.vn
+amis.vn
+meinvoice.vn
+misa.com.vn
+
+# Ngân hàng & thanh toán
+vietcombank.com.vn
+techcombank.com.vn
+mbbank.com.vn
+bidv.com.vn
+vpbank.com.vn
+tpb.vn
+acb.com.vn
+agribank.com.vn
+vietinbank.vn
+momo.vn
+zalopay.vn
+vnpay.vn
+
+# Báo chí
+vnexpress.net
+tuoitre.vn
+thanhnien.vn
+dantri.com.vn
+vietnamnet.vn
+znews.vn
+cafef.vn
+genk.vn
+24h.com.vn
+kenh14.vn
+baochinhphu.vn
+
+# Thương mại điện tử & bán lẻ
+shopee.vn
+tiki.vn
+lazada.vn
+thegioididong.com
+fptshop.com.vn
+cellphones.com.vn
+dienmayxanh.com
+
+# Viễn thông & công nghệ
+viettel.vn
+vnpt.vn
+mobifone.vn
+fpt.com.vn
+vnetwork.vn
+bkav.com.vn
+vng.com.vn
+
+# Hàng không & dịch vụ
+vietnamairlines.com
+vietjetair.com
+be.com.vn
+
+# Chính phủ & giáo dục
+chinhphu.vn
+dichvucong.gov.vn
+mic.gov.vn
+hust.edu.vn
+vnu.edu.vn

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MISA PQC Shield — Kiểm tra mã hoá hậu lượng tử cho website</title>
+  <meta name="description" content="Bắt tay TLS thật với máy chủ để biết website đã dùng trao đổi khoá hậu lượng tử X25519MLKEM768 hay chưa. Công cụ của MISA.">
+  <meta name="theme-color" content="#05070d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="preload" as="image" href="/assets/img/hero-quantum-shield.webp">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+  <!-- Màn chờ (splash) — dùng chung desktop/mobile -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__core">
+      <svg class="splash__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="40"/></svg>
+      <svg class="splash__shield" viewBox="0 0 64 64"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z"/><path d="M24 31h16v12H24zM27 31v-4a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="splash__text mono" id="splashText">KHỞI TẠO KÊNH LƯỢNG TỬ…</div>
+  </div>
+
+  <canvas class="lattice-bg" id="latticeBg" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ======= Thanh điều hướng desktop ======= -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="MISA PQC Shield — về đầu trang">
+      <img src="/assets/brand/logo-misa.png" alt="MISA" class="nav__logo" width="1681" height="821">
+      <span class="nav__divider" aria-hidden="true"></span>
+      <span class="nav__product">PQC<b>Shield</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Mục lục">
+      <a href="#threat">Mối đe doạ</a>
+      <a href="#check">Kiểm tra</a>
+      <a href="#stats">Thống kê</a>
+      <a href="#knowledge">Kiến thức</a>
+      <a href="#glossary">Thuật ngữ</a>
+    </nav>
+    <div class="nav__right">
+      <span class="browser-pill" id="browserPill" data-state="pending" title="Trình duyệt bạn đang dùng có trao đổi khoá hậu lượng tử không">
+        <i class="dot"></i><span class="browser-pill__text">Đang đo trình duyệt…</span>
+      </span>
+      <a class="btn btn--primary btn--sm" href="#check">Quét ngay</a>
+    </div>
+  </header>
+
+  <!-- Thanh trên kiểu app (chỉ hiện trên mobile) -->
+  <header class="appbar" id="appbar">
+    <img src="/assets/brand/logo-misa.png" alt="MISA" class="appbar__logo" width="1681" height="821">
+    <div class="appbar__title" id="appbarTitle">PQC Shield</div>
+    <button class="appbar__action" id="appbarBrowser" type="button" aria-label="Trạng thái trình duyệt">
+      <i class="dot"></i>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ================== HERO / BANNER GIỚI THIỆU ================== -->
+    <section class="hero view" id="hero" data-view="home" aria-labelledby="heroTitle">
+      <div class="hero__media" aria-hidden="true">
+        <img src="/assets/img/hero-quantum-shield.webp" alt="" class="hero__img hero__img--desk" width="1536" height="1024">
+        <img src="/assets/img/mobile-hero-portrait.webp" alt="" class="hero__img hero__img--mob" width="1024" height="1536" loading="lazy">
+        <div class="hero__scan"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <div class="eyebrow mono"><span class="eyebrow__blink"></span>POST-QUANTUM READINESS SCANNER</div>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="line"><span class="line__in">Dữ liệu bị ghi lại</span></span>
+            <span class="line"><span class="line__in">hôm nay,</span></span>
+            <span class="line line--accent"><span class="line__in scramble" id="heroScramble">giải mã ngày mai?</span></span>
+          </h1>
+          <p class="hero__lead">Máy tính lượng tử đủ mạnh sẽ phá được RSA và đường cong elliptic. Kẻ tấn công không cần chờ — họ <b>thu thập lưu lượng ngay bây giờ</b>. <strong>PQC Shield</strong> bắt tay TLS thật với máy chủ của bạn để biết website đã dùng trao đổi khoá lai <span class="mono chip-inline">X25519MLKEM768</span> chưa.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Kiểm tra tên miền</a>
+            <a class="btn btn--ghost btn--lg" href="#threat">Vì sao phải lo?</a>
+          </div>
+          <ul class="hero__facts">
+            <li><b class="count" data-to="8">0</b><span>phép bắt tay<br>TLS thật</span></li>
+            <li><b>FIPS&nbsp;203</b><span>ML-KEM<br>chuẩn NIST</span></li>
+            <li><b class="count" id="heroCountdown" data-to="0">0</b><span>ngày tới mốc 2030<br>RSA/ECDH bị loại dần</span></li>
+          </ul>
+        </div>
+
+        <aside class="hero__console glass" aria-label="Mô phỏng nhật ký bắt tay">
+          <div class="console__bar">
+            <i></i><i></i><i></i>
+            <span class="mono">tls-handshake.log</span>
+            <span class="console__live mono"><i class="dot dot--live"></i>LIVE</span>
+          </div>
+          <pre class="console__body mono" id="heroConsole" aria-live="off"></pre>
+          <div class="hybrid-mini">
+            <div class="hybrid-mini__leg"><span class="mono">X25519</span><small>cổ điển</small></div>
+            <div class="hybrid-mini__plus">+</div>
+            <div class="hybrid-mini__leg hybrid-mini__leg--pq"><span class="mono">ML-KEM-768</span><small>hậu lượng tử</small></div>
+            <div class="hybrid-mini__eq">→</div>
+            <div class="hybrid-mini__key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg><small>khoá phiên</small></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ticker" aria-label="Kết quả gần đây của các website công khai">
+        <div class="ticker__label mono">LIVE&nbsp;WATCHLIST</div>
+        <div class="ticker__track"><div class="ticker__row mono" id="tickerRow"></div></div>
+      </div>
+      <a class="hero__scroll" href="#threat" aria-label="Cuộn xuống"><span></span></a>
+    </section>
+
+    <!-- ================== MỐI ĐE DOẠ ================== -->
+    <section class="section threat view" id="threat" data-view="home" aria-labelledby="threatTitle">
+      <div class="container threat__grid">
+        <div class="threat__visual reveal">
+          <img src="/assets/img/harvest-now-decrypt-later.webp" alt="Minh hoạ: dữ liệu mã hoá bị hút vào kho lưu trữ, phía xa là máy tính lượng tử đang chờ" width="1536" height="1024" loading="lazy">
+          <div class="threat__badge glass mono"><i class="dot dot--red"></i>HARVEST NOW · DECRYPT LATER</div>
+        </div>
+        <div class="threat__copy">
+          <div class="kicker mono">01 / MỐI ĐE DOẠ</div>
+          <h2 class="h2 reveal" id="threatTitle">Cuộc tấn công đã bắt đầu, <span class="grad">chỉ là chưa mở khoá</span></h2>
+          <p class="lead reveal">Chưa có máy tính lượng tử nào đủ mạnh để phá mã hoá hiện nay. Nhưng lưu lượng mã hoá đi qua Internet có thể bị sao chép và cất giữ — chờ ngày giải mã. Hồ sơ y tế, tài chính, bí mật kinh doanh cần giữ kín nhiều năm đều nằm trong vùng rủi ro.</p>
+          <ol class="steps">
+            <li class="step reveal"><span class="step__n mono">T0</span><div><h3>Thu thập</h3><p>Kẻ tấn công ghi lại các phiên TLS chỉ dùng trao đổi khoá cổ điển (X25519, ECDH).</p></div></li>
+            <li class="step reveal"><span class="step__n mono">T+n</span><div><h3>Cất giữ</h3><p>Dữ liệu được lưu trữ lâu dài. Chi phí lưu trữ rẻ hơn rất nhiều so với giá trị của bí mật.</p></div></li>
+            <li class="step step--red reveal"><span class="step__n mono">Q-DAY</span><div><h3>Giải mã</h3><p>Thuật toán Shor trên máy tính lượng tử khôi phục khoá phiên — mọi phiên đã ghi đều lộ.</p></div></li>
+          </ol>
+          <div class="callout reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5M12 18h.01"/></svg><p>Chuyển sang trao đổi khoá hậu lượng tử chỉ bảo vệ <b>các phiên từ lúc chuyển trở đi</b>. Dữ liệu đã bị thu trước đó không cứu lại được — càng bật sớm càng tốt.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== KIỂM TRA ================== -->
+    <section class="section check view" id="check" data-view="check" aria-labelledby="checkTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker mono">02 / QUÉT TÊN MIỀN</div>
+          <h2 class="h2" id="checkTitle">Website của bạn đã <span class="grad">sẵn sàng lượng tử</span> chưa?</h2>
+          <p class="lead">8 lần bắt tay TLS thật, mỗi lần chào một tổ hợp nhóm khoá khác nhau. Kết quả trong vài giây.</p>
+        </div>
+
+        <div class="scanner glass" id="scanner">
+          <div class="scanner__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <form class="scanner__form" id="checkForm" autocomplete="off" novalidate>
+            <label class="field">
+              <span class="field__label mono">TÊN MIỀN</span>
+              <span class="field__wrap">
+                <span class="field__prefix mono">https://</span>
+                <input id="domainInput" name="domain" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="misa.vn" maxlength="300" required aria-describedby="checkHint">
+              </span>
+            </label>
+            <fieldset class="seg" aria-label="Cổng">
+              <legend class="field__label mono">CỔNG</legend>
+              <label><input type="radio" name="port" value="443" checked><span>443</span></label>
+              <label><input type="radio" name="port" value="8443"><span>8443</span></label>
+            </fieldset>
+            <button class="btn btn--primary btn--scan" id="checkBtn" type="submit">
+              <span class="btn__label">Quét ngay</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="scanner__hint" id="checkHint">Dán cả địa chỉ trang web cũng được. Thử nhanh:
+            <button type="button" class="chip" data-try="misa.vn">misa.vn</button>
+            <button type="button" class="chip" data-try="amis.vn">amis.vn</button>
+            <button type="button" class="chip" data-try="vnexpress.net">vnexpress.net</button>
+            <span class="scanner__legal">Chỉ kiểm tra hệ thống bạn sở hữu hoặc được phép kiểm tra.</span>
+          </p>
+          <div class="form-error" id="formError" role="alert" hidden></div>
+
+          <!-- Trạng thái đang quét -->
+          <div class="scanning" id="scanning" hidden aria-live="polite">
+            <div class="radar" aria-hidden="true"><div class="radar__sweep"></div><i></i><i></i><i></i></div>
+            <div class="scanning__log">
+              <div class="scanning__title mono">ĐANG BẮT TAY VỚI <b id="scanTarget">—</b></div>
+              <ul class="scanning__steps mono" id="scanSteps"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kết quả -->
+        <button class="btn btn--ghost result-reopen" id="resultReopen" type="button" hidden>Xem lại kết quả gần nhất</button>
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        <div class="result" id="result" hidden aria-live="polite">
+          <div class="sheet-handle" id="sheetHandle">
+            <b>Kết quả quét</b>
+            <button class="sheet-close" id="sheetClose" type="button" aria-label="Đóng kết quả"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="verdict glass" id="verdict">
+            <div class="gauge" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34f5b0"/></linearGradient>
+                </defs>
+                <circle class="gauge__track" cx="100" cy="100" r="84"/>
+                <circle class="gauge__ticks" cx="100" cy="100" r="96"/>
+                <circle class="gauge__value" id="gaugeValue" cx="100" cy="100" r="84"/>
+              </svg>
+              <div class="gauge__center">
+                <div class="gauge__grade" id="gaugeGrade">–</div>
+                <div class="gauge__score mono"><b id="gaugeScore">0</b>/100</div>
+              </div>
+            </div>
+            <div class="verdict__body">
+              <div class="verdict__status mono" id="verdictStatus">—</div>
+              <h3 class="verdict__title" id="verdictTitle">—</h3>
+              <p class="verdict__text" id="verdictText"></p>
+              <div class="verdict__meta mono" id="verdictMeta"></div>
+              <div class="verdict__actions">
+                <button class="btn btn--ghost btn--sm" type="button" data-action="copy-link">Sao chép liên kết</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-action="copy-json">Sao chép JSON</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-action="download-json">Tải JSON</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-action="print">In báo cáo</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-action="recheck">Quét lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hybrid glass" id="hybrid">
+            <div class="hybrid__title mono">SƠ ĐỒ TRAO ĐỔI KHOÁ LAI</div>
+            <div class="hybrid__flow">
+              <div class="hybrid__node" id="legClassic"><span class="mono">X25519</span><small>Đường cong elliptic · cổ điển</small><em>—</em></div>
+              <svg class="hybrid__wire" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C60 20 60 60 120 60"/><path d="M0 100 C60 100 60 60 120 60"/></svg>
+              <div class="hybrid__node hybrid__node--key" id="legKey"><span class="mono">KHOÁ PHIÊN</span><small id="legKeyText">—</small></div>
+              <div class="hybrid__node hybrid__node--pq" id="legPq"><span class="mono">ML-KEM-768</span><small>Mật mã lưới · hậu lượng tử</small><em>—</em></div>
+            </div>
+          </div>
+
+          <div class="checks" id="checks"></div>
+
+          <div class="grid-2">
+            <div class="panel glass">
+              <div class="panel__head"><h3>Bằng chứng: các lần bắt tay TLS</h3><span class="mono muted">8 PROBES</span></div>
+              <div class="probes" id="probes"></div>
+            </div>
+            <div class="stack">
+              <div class="panel glass">
+                <div class="panel__head"><h3>Chứng chỉ máy chủ</h3><span class="mono muted">X.509</span></div>
+                <dl class="cert" id="cert"></dl>
+                <p class="panel__note">Công cụ không xác thực chuỗi tin cậy của chứng chỉ, chỉ ghi nhận thuật toán.</p>
+              </div>
+              <div class="panel glass">
+                <div class="panel__head"><h3>Nên làm gì tiếp</h3><span class="mono muted">ACTIONS</span></div>
+                <ul class="recs" id="recs"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== THỐNG KÊ ================== -->
+    <section class="section stats view" id="stats" data-view="stats" aria-labelledby="statsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker mono">03 / RADAR</div>
+          <h2 class="h2" id="statsTitle">Bức tranh sẵn sàng hậu lượng tử</h2>
+          <p class="lead">Tổng hợp từ các lần quét của PQC Shield. Bảng xếp hạng chỉ gồm danh sách website công khai do MISA theo dõi — tên miền bạn tự kiểm tra không bị hiển thị.</p>
+        </div>
+        <div class="stats__grid">
+          <div class="panel glass stats__donut-card">
+            <div class="donut" aria-hidden="true">
+              <svg viewBox="0 0 220 220"><circle class="donut__track" cx="110" cy="110" r="88"/><g id="donutSegs"></g></svg>
+              <div class="donut__center"><b id="pqRate">0%</b><span>đã hỗ trợ PQ</span></div>
+            </div>
+            <ul class="legend" id="legend"></ul>
+            <p class="panel__note mono" id="statsUpdated"></p>
+          </div>
+          <div class="panel glass stats__board">
+            <div class="panel__head">
+              <h3>Bảng xếp hạng website</h3>
+              <div class="seg seg--sm" role="tablist" aria-label="Lọc bảng xếp hạng">
+                <button role="tab" aria-selected="true" data-filter="all">Tất cả</button>
+                <button role="tab" aria-selected="false" data-filter="pq">Đã PQ</button>
+                <button role="tab" aria-selected="false" data-filter="no">Chưa PQ</button>
+              </div>
+            </div>
+            <ol class="board" id="board"></ol>
+          </div>
+          <div class="panel glass stats__suffix">
+            <div class="panel__head"><h3>Theo phần mở rộng</h3><span class="mono muted">% HỖ TRỢ PQ</span></div>
+            <ul class="bars" id="suffixBars"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== KIẾN THỨC ================== -->
+    <section class="section knowledge view" id="knowledge" data-view="learn" aria-labelledby="knowTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker mono">04 / HỌC NHANH</div>
+          <h2 class="h2" id="knowTitle">Hiểu mã hoá hậu lượng tử trong 5 phút</h2>
+        </div>
+
+        <div class="know">
+          <nav class="know__tabs" role="tablist" aria-label="Chủ đề kiến thức">
+            <button role="tab" aria-selected="true" aria-controls="k-what" id="t-what">X25519MLKEM768 là gì?</button>
+            <button role="tab" aria-selected="false" aria-controls="k-hs" id="t-hs">Bắt tay TLS 1.3</button>
+            <button role="tab" aria-selected="false" aria-controls="k-break" id="t-break">Lượng tử phá được gì?</button>
+            <button role="tab" aria-selected="false" aria-controls="k-when" id="t-when">Khi nào thực sự có hiệu lực?</button>
+            <button role="tab" aria-selected="false" aria-controls="k-server" id="t-server">Cấu hình máy chủ</button>
+            <button role="tab" aria-selected="false" aria-controls="k-client" id="t-client">Phía client</button>
+            <button role="tab" aria-selected="false" aria-controls="k-time" id="t-time">Mốc thời gian</button>
+            <button role="tab" aria-selected="false" aria-controls="k-scope" id="t-scope">Công cụ đo gì?</button>
+          </nav>
+
+          <div class="know__panels glass">
+            <article role="tabpanel" id="k-what" aria-labelledby="t-what">
+              <h3>Hai khoá, một phiên</h3>
+              <p><span class="mono chip-inline">X25519MLKEM768</span> (mã nhóm <span class="mono">0x11EC</span>) là nhóm trao đổi khoá <b>lai</b> của TLS 1.3: X25519 cổ điển và ML-KEM-768 hậu lượng tử chạy song song. Hai bí mật được ghép lại để sinh khoá phiên — muốn đọc được dữ liệu, kẻ tấn công phải phá <b>cả hai</b>.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Thành phần</th><th>Client gửi</th><th>Server gửi</th><th>Chuẩn</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">X25519</td><td>32 byte</td><td>32 byte</td><td>RFC 7748</td></tr>
+                  <tr><td class="mono">ML-KEM-768</td><td>1.184 byte</td><td>1.088 byte</td><td>NIST FIPS 203</td></tr>
+                  <tr class="hl"><td class="mono">X25519MLKEM768</td><td>1.216 byte</td><td>1.120 byte</td><td>IETF (TLS hybrid)</td></tr>
+                </tbody>
+              </table></div>
+              <p class="note">Lời chào ClientHello vì thế to hơn và có thể vượt một gói TCP. Một số tường lửa đời cũ xử lý sai — nên triển khai thử trên một phần hệ thống trước.</p>
+            </article>
+
+            <article role="tabpanel" id="k-hs" aria-labelledby="t-hs" hidden>
+              <h3>4 nhịp của một lần bắt tay</h3>
+              <ol class="flow">
+                <li><b>ClientHello</b><span>Trình duyệt liệt kê các nhóm khoá nó hỗ trợ, kèm khoá công khai cho một vài nhóm.</span></li>
+                <li><b>ServerHello</b><span>Máy chủ chọn một nhóm và gửi phần khoá của mình. Nếu muốn nhóm mà client chưa gửi khoá, máy chủ trả <span class="mono">HelloRetryRequest</span>.</span></li>
+                <li><b>Dẫn xuất khoá</b><span>Hai bên tính ra cùng một bí mật — bí mật này không bao giờ đi qua mạng ở dạng đọc được.</span></li>
+                <li><b>Xác thực &amp; truyền dữ liệu</b><span>Máy chủ ký bằng khoá của chứng chỉ, sau đó dữ liệu được mã hoá bằng AES-GCM hoặc ChaCha20-Poly1305.</span></li>
+              </ol>
+            </article>
+
+            <article role="tabpanel" id="k-break" aria-labelledby="t-break" hidden>
+              <h3>Thuật toán nào gục trước máy tính lượng tử?</h3>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Thuật toán</th><th>Vai trò</th><th>Trước lượng tử</th><th>Thay bằng</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">X25519, ECDH, DH</td><td>Trao đổi khoá</td><td><span class="tag tag--red">Bị Shor phá</span></td><td class="mono">ML-KEM (FIPS 203)</td></tr>
+                  <tr><td class="mono">RSA, ECDSA, Ed25519</td><td>Chữ ký, chứng chỉ</td><td><span class="tag tag--red">Bị Shor phá</span></td><td class="mono">ML-DSA, SLH-DSA</td></tr>
+                  <tr><td class="mono">AES-256, ChaCha20</td><td>Mã hoá dữ liệu</td><td><span class="tag tag--amber">Grover làm yếu đi</span></td><td>Giữ khoá 256 bit</td></tr>
+                  <tr><td class="mono">SHA-384, SHA-512</td><td>Hàm băm</td><td><span class="tag tag--green">Vẫn an toàn</span></td><td>Chưa cần đổi</td></tr>
+                </tbody>
+              </table></div>
+              <p class="note">Trao đổi khoá bảo vệ <b>bí mật</b> của dữ liệu nên gấp nhất. Chữ ký chứng chỉ bảo vệ <b>danh tính</b> máy chủ — ghi lại hôm nay rồi phá sau không giúp giả mạo phiên đã qua, nên ít gấp hơn.</p>
+            </article>
+
+            <article role="tabpanel" id="k-when" aria-labelledby="t-when" hidden>
+              <h3>Cần đủ 3 điều kiện cùng lúc</h3>
+              <div class="cond">
+                <div><b>1</b><span>Phiên dùng <span class="mono">TLS 1.3</span></span></div>
+                <div><b>2</b><span>Client chào <span class="mono">X25519MLKEM768</span></span></div>
+                <div><b>3</b><span>Máy chủ hỗ trợ và <i>chọn</i> nhóm đó</span></div>
+              </div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Client</th><th>Máy chủ</th><th>Kết quả</th></tr></thead>
+                <tbody>
+                  <tr><td>Hỗ trợ</td><td>Hỗ trợ và chọn nhóm lai</td><td><span class="tag tag--green">Phiên hậu lượng tử</span></td></tr>
+                  <tr><td>Hỗ trợ</td><td>Chưa hỗ trợ</td><td><span class="tag tag--amber">Lùi về cổ điển</span></td></tr>
+                  <tr><td>Chưa hỗ trợ</td><td>Hỗ trợ, vẫn cho nhóm cổ điển</td><td><span class="tag tag--amber">Dùng cổ điển</span></td></tr>
+                  <tr><td>Chưa hỗ trợ</td><td>Chỉ chấp nhận nhóm lai</td><td><span class="tag tag--red">Không kết nối được</span></td></tr>
+                  <tr><td>Bất kỳ</td><td>Chỉ TLS 1.2 trở xuống</td><td><span class="tag tag--red">Không thể có PQ</span></td></tr>
+                </tbody>
+              </table></div>
+              <p class="note">Thiếu một điều kiện, kết nối vẫn thành công bằng thuật toán cổ điển mà <b>không có cảnh báo nào</b>. Nếu website đứng sau CDN/WAF, thành phần đó quyết định kết quả; chặng CDN → máy chủ gốc cần kiểm tra riêng.</p>
+            </article>
+
+            <article role="tabpanel" id="k-server" aria-labelledby="t-server" hidden>
+              <h3>Checklist cho máy chủ</h3>
+              <ul class="checklist">
+                <li>Bật TLS 1.3 — không cần tắt TLS 1.2 để có PQ.</li>
+                <li>Thành phần kết thúc TLS phải có nhóm lai: OpenSSL ≥ 3.5 (nginx/Apache liên kết đúng bản), Go ≥ 1.24, Windows Server 2025 đã bật, hoặc CDN/cân bằng tải đã bật. Kiểm tra bằng <span class="mono">nginx -V</span>.</li>
+                <li>Rà các dòng ghi cứng danh sách nhóm — chúng âm thầm tắt nhóm lai.</li>
+                <li>Giữ nhóm cổ điển làm dự phòng cho client cũ.</li>
+                <li>Thiết bị trung gian phải đọc được ClientHello lớn, trải trên nhiều gói TCP.</li>
+              </ul>
+              <div class="code glass">
+                <div class="code__bar mono"><span>nginx.conf</span><button type="button" class="code__copy" data-copy="ssl_protocols  TLSv1.2 TLSv1.3;&#10;ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;">Sao chép</button></div>
+<pre class="mono"><span class="c"># nginx + OpenSSL ≥ 3.5</span>
+<span class="k">ssl_protocols</span>  TLSv1.2 TLSv1.3;
+<span class="k">ssl_ecdh_curve</span> <span class="s">X25519MLKEM768</span>:X25519:prime256v1:secp384r1;</pre>
+              </div>
+            </article>
+
+            <article role="tabpanel" id="k-client" aria-labelledby="t-client" hidden>
+              <h3>Client nào đã sẵn sàng?</h3>
+              <div class="client-grid">
+                <div class="client"><b>Chrome · Edge</b><span>Máy tính 131+, Android 133+</span></div>
+                <div class="client"><b>Firefox</b><span>Máy tính 132+, Android 145+</span></div>
+                <div class="client"><b>iOS · macOS</b><span>Thế hệ 26 trở lên (URLSession, Network framework)</span></div>
+                <div class="client"><b>Backend</b><span>OpenSSL 3.5, Go 1.24, Java 27 với cấu hình mặc định</span></div>
+                <div class="client"><b>Android app</b><span>Tuỳ bản Conscrypt; đóng gói Conscrypt ≥ 2.7.0 để bật mặc định</span></div>
+                <div class="client"><b>Windows SChannel</b><span>Win 11 24H2 / Server 2025, phải bật thủ công</span></div>
+              </div>
+              <p class="note">Đừng ghi cứng phiên bản TLS hay danh sách nhóm trong ứng dụng — cấu hình đó chặn thuật toán mới dù hệ điều hành đã hỗ trợ.</p>
+            </article>
+
+            <article role="tabpanel" id="k-time" aria-labelledby="t-time" hidden>
+              <h3>Lộ trình</h3>
+              <ol class="timeline">
+                <li><time>08/2024</time><p>NIST ban hành FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA).</p></li>
+                <li><time>Cuối 2024</time><p>Chrome 131 và Firefox 132 trên máy tính bật X25519MLKEM768.</p></li>
+                <li><time>2025</time><p>OpenSSL 3.5 đưa nhóm lai vào cấu hình mặc định; Apple hỗ trợ từ hệ điều hành thế hệ 26.</p></li>
+                <li class="warn"><time>Sau 2030</time><p>NIST IR 8547 xếp RSA, ECDSA, EdDSA, ECDH, DH vào diện không còn khuyến nghị.</p></li>
+                <li class="danger"><time>Sau 2035</time><p>Các thuật toán trên không còn được phép theo hướng dẫn của NIST.</p></li>
+              </ol>
+            </article>
+
+            <article role="tabpanel" id="k-scope" aria-labelledby="t-scope" hidden>
+              <h3>Đo gì — và không đo gì</h3>
+              <div class="scope">
+                <div class="scope__col scope__col--yes"><h4>Có đo</h4><ul>
+                  <li>Máy chủ có chấp nhận, ưu tiên, hay chủ động xin chuyển sang X25519MLKEM768</li>
+                  <li>Client chỉ biết thuật toán cổ điển còn vào được bằng TLS 1.3 không</li>
+                  <li>TLS 1.3 có nhận AES-256-GCM, AES-128-GCM, ChaCha20-Poly1305 không</li>
+                  <li>TLS 1.2, ALPN và thuật toán của chứng chỉ</li>
+                </ul></div>
+                <div class="scope__col scope__col--no"><h4>Không đo</h4><ul>
+                  <li>Chuỗi chứng chỉ có đáng tin hay không</li>
+                  <li>Mọi máy chủ phía sau tên miền — mỗi lần chỉ dò 1 IP từ 1 vị trí mạng</li>
+                  <li>Lỗ hổng ứng dụng, hay chặng CDN → máy chủ gốc</li>
+                </ul></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== THUẬT NGỮ ================== -->
+    <section class="section glossary view" id="glossary" data-view="learn" aria-labelledby="glossTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker mono">05 / TỪ ĐIỂN</div>
+          <h2 class="h2" id="glossTitle">Thuật ngữ bảo mật</h2>
+        </div>
+        <div class="gloss" id="gloss">
+          <dl class="term"><dt>TLS</dt><dd>Giao thức mã hoá kết nối, nền của HTTPS. Bản mới nhất là 1.3.</dd></dl>
+          <dl class="term"><dt>PQC</dt><dd>Mật mã hậu lượng tử: chạy trên máy tính thường nhưng chống được cả máy tính lượng tử.</dd></dl>
+          <dl class="term"><dt>KEM</dt><dd>Cơ chế đóng gói khoá: một bên gửi khoá công khai, bên kia trả về bí mật đã “đóng gói” cho khoá đó.</dd></dl>
+          <dl class="term"><dt>ML-KEM</dt><dd>KEM dựa trên mật mã lưới, chuẩn hoá trong NIST FIPS 203.</dd></dl>
+          <dl class="term"><dt>Bảo mật chuyển tiếp</dt><dd>Mỗi phiên một khoá tạm riêng; lộ khoá chứng chỉ sau này không giải mã được phiên cũ — nhưng một mình nó không chống được lượng tử.</dd></dl>
+          <dl class="term"><dt>Cipher suite</dt><dd>Bộ thuật toán được chọn cho phiên: mã hoá dữ liệu và hàm băm (TLS 1.2 còn gồm trao đổi khoá, xác thực).</dd></dl>
+          <dl class="term"><dt>HelloRetryRequest</dt><dd>Máy chủ xin client gửi lại lời chào kèm khoá cho nhóm mà máy chủ muốn dùng.</dd></dl>
+          <dl class="term"><dt>ALPN</dt><dd>Cách hai bên thống nhất giao thức ứng dụng, ví dụ HTTP/2 (h2).</dd></dl>
+          <dl class="term"><dt>SNI</dt><dd>Tên miền client gửi trong lời chào để máy chủ chọn đúng chứng chỉ.</dd></dl>
+          <dl class="term"><dt>Chứng chỉ &amp; CA</dt><dd>Chứng chỉ gắn tên miền với khoá công khai, được tổ chức cấp chứng chỉ (CA) ký xác nhận.</dd></dl>
+          <dl class="term"><dt>MITM</dt><dd>Tấn công xen giữa: kẻ đứng giữa đường truyền giả làm máy chủ. Xác thực chứng chỉ đúng cách ngăn được việc này.</dd></dl>
+          <dl class="term"><dt>Linh hoạt mật mã</dt><dd>Khả năng thay thuật toán mà không viết lại hệ thống — điều kiện để chuyển đổi hậu lượng tử suôn sẻ.</dd></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer view" data-view="learn">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="/assets/brand/logo-misa.png" alt="MISA" class="footer__logo" width="1681" height="821">
+        <p>PQC Shield — công cụ kiểm tra mức sẵn sàng hậu lượng tử của website.<br>Một sản phẩm thử nghiệm của MISA.</p>
+      </div>
+      <p class="footer__legal">Kết quả phản ánh điểm kết thúc TLS đầu tiên (CDN, WAF hoặc máy chủ) tại thời điểm quét, từ một vị trí mạng. Kiểm tra trình duyệt dùng endpoint công khai <span class="mono">pq.cloudflareresearch.com</span>. Chỉ kiểm tra hệ thống bạn sở hữu hoặc được phép kiểm tra.</p>
+      <p class="footer__copy mono">© <span id="year">2026</span> MISA JSC · TIN CẬY · TIỆN ÍCH · TẬN TÌNH</p>
+    </div>
+  </footer>
+
+  <!-- Thanh tab dưới kiểu native app (chỉ mobile) -->
+  <nav class="tabbar" id="tabbar" aria-label="Điều hướng ứng dụng">
+    <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7Z"/></svg><span>Tổng quan</span></button>
+    <button type="button" data-tab="check" class="tabbar__fab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Quét</span></button>
+    <button type="button" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Radar</span></button>
+    <button type="button" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5"/></svg><span>Kiến thức</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/gsap/gsap.min.js"></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="/vendor/gsap/ScrambleTextPlugin.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

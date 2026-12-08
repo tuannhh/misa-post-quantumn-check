@@ -1,0 +1,13 @@
+{
+  "name": "MISA PQC Shield",
+  "short_name": "PQC Shield",
+  "description": "Kiểm tra website đã dùng trao đổi khoá hậu lượng tử X25519MLKEM768 chưa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "lang": "vi",
+  "icons": [
+    { "src": "/assets/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
