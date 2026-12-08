@@ -42,7 +42,8 @@ export function renderResult(r) {
   $('#verdictTitle').textContent = s.title;
   $('#verdictText').textContent = s.text(r.domain);
   $('#verdictMeta').replaceChildren(
-    h('b', {}, `${r.domain}:${r.port}`), ' · IP đã dò ', h('b', {}, r.ip), ' · ', fmtDateTime(r.checked_at), r.cached ? ' · (kết quả lưu tạm)' : '',
+    h('b', {}, `${r.domain}:${r.port}`), ' · IP đã dò ', h('b', {}, r.ip), r.ip_family ? ` (IPv${r.ip_family})` : '',
+    ' · ', fmtDateTime(r.checked_at), r.cached ? ' · (kết quả lưu tạm)' : '',
   );
 
   // Đồng hồ điểm
@@ -59,6 +60,7 @@ export function renderResult(r) {
   renderHybrid(r);
   renderChecks(r);
   renderProbes(r.probes);
+  renderAddresses(r);
   renderCert(r.certificate);
   $('#recs').replaceChildren(...r.recommendations.map((x) => h('li', { class: x.level }, x.text)));
 }
@@ -110,6 +112,35 @@ function renderProbes(probes) {
           : [h('b', {}, 'Thất bại'), h('span', { class: 'err' }, p.error || '')]),
     );
   }));
+}
+
+const IPV6_NOTE = {
+  used: () => 'Đã đo qua IPv6 — đường kết nối được ưu tiên.',
+  none: () => 'Tên miền chưa có địa chỉ IPv6 (bản ghi AAAA) nên đo qua IPv4.',
+  no_route: () => 'Máy đo chưa có kết nối IPv6 nên đã đo qua IPv4. Tên miền vẫn có địa chỉ IPv6 ở trên.',
+  unreachable: (r) => `Không kết nối được tới IPv6 ${r.ipv6[0]} (${r.ipv6_error || 'không phản hồi'}) nên đã đo qua IPv4. Nên kiểm tra cấu hình IPv6 của máy chủ.`,
+};
+
+/** Danh sách IPv6 (ưu tiên) và IPv4, đánh dấu địa chỉ đang dùng để đo. */
+function renderAddresses(r) {
+  // Kết quả cũ (trước khi có ipv4/ipv6) chỉ có all_ips.
+  const all = r.all_ips || [r.ip];
+  const ipv6 = r.ipv6 || all.filter((a) => a.includes(':'));
+  const ipv4 = r.ipv4 || all.filter((a) => !a.includes(':'));
+  const group = (family, list) => h('div', { class: 'addr__group' },
+    h('div', { class: 'addr__head' },
+      h('b', { class: 'mono' }, `IPv${family}`),
+      family === 6 ? h('span', { class: 'tag tag--cyan' }, 'Ưu tiên') : null,
+      h('span', { class: 'addr__count mono' }, `${list.length} địa chỉ`)),
+    list.length
+      ? h('ul', { class: 'addr__list' }, ...list.map((ip) => h('li', { class: ip === r.ip ? 'is-used' : '' },
+        h('span', { class: 'mono' }, ip),
+        ip === r.ip ? h('span', { class: 'tag tag--green' }, 'Đang đo') : null)))
+      : h('p', { class: 'addr__empty' }, family === 6 ? 'Không có bản ghi AAAA' : 'Không có bản ghi A'));
+  $('#addr').replaceChildren(group(6, ipv6), group(4, ipv4));
+  const note = IPV6_NOTE[r.ipv6_status];
+  $('#addrNote').textContent = note ? note(r) : '';
+  $('#addrNote').classList.toggle('is-warn', r.ipv6_status === 'unreachable');
 }
 
 function renderCert(c) {

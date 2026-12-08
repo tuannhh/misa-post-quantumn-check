@@ -94,4 +94,4 @@ function serveStatic(req, res, url, publicDir) {
   return true;
 }
 
-module.exports = { sendJson, sendError, clientIp, applySecurityHeaders, serveStatic };
+module.exports = { sendJson, sendError, clientIp, applySecurityHeaders, serveStatic, SECURITY_HEADERS };

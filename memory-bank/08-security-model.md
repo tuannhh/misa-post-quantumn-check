@@ -6,6 +6,7 @@ Không có đăng nhập hay phân quyền: mọi endpoint đều công khai và
 
 - Chỉ nhận **tên miền**, không nhận IP (`ip_not_allowed`).
 - Phân giải DNS rồi lọc bằng hai `net.BlockList` riêng cho IPv4 và IPv6: loopback, private (10/8, 172.16/12, 192.168/16), CGNAT 100.64/10, link-local, multicast, dải tài liệu/benchmark, `fc00::/7`, `fe80::/10`, NAT64 `64:ff9b::/96`… Địa chỉ IPv4-mapped (`::ffff:a.b.c.d`) được tách ra và kiểm tra bằng danh sách IPv4; dạng mapped viết hex bị từ chối luôn.
+- Danh sách IP gộp từ `dns.lookup` và truy vấn A/AAAA trực tiếp; **mọi** địa chỉ đều qua cùng bộ lọc trước khi được dùng hoặc trả về. Lần thử TCP tới IPv6 (`tcpReachable`) cũng chỉ nhắm vào IP đã lọc, đúng cổng 443/8443.
 - **Chống DNS rebinding:** kết nối TLS dùng `host: <IP đã kiểm tra>` và `servername: <tên miền>` (SNI). Không phân giải lại lần hai.
 - **Chỉ cổng 443 và 8443** (`config.allowedTargetPorts`, cố định trong code) để không biến thành công cụ quét cổng.
 
@@ -33,7 +34,8 @@ Mọi dữ liệu từ API (tên miền, subject chứng chỉ, SAN…) được
 
 - Lịch sử chỉ lưu bản tóm tắt (không lưu IP, không lưu IP người dùng).
 - `/api/stats` **không bao giờ lộ** tên miền người dùng tự kiểm tra. Bảng xếp hạng chỉ gồm watchlist công khai.
-- `data/` không được commit lên git.
+- `data/` không được commit lên git (repo đang **public**).
+- Bản Netlify không lưu tên miền người dùng kiểm tra. File `netlify/data/stats-snapshot.json` (được commit, công khai) chỉ được tạo từ bản ghi watchlist (`scripts/build-stats-snapshot.js`).
 
 ## 6. Quyết định cố ý (trông như lỗ hổng nhưng là thiết kế)
 

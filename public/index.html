@@ -12,7 +12,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="preload" as="image" href="/assets/img/hero-quantum-shield.webp">
   <link rel="stylesheet" href="/css/app.css">
   <link rel="stylesheet" href="/css/mobile.css">
@@ -238,6 +238,11 @@
               <div class="probes" id="probes"></div>
             </div>
             <div class="stack">
+              <div class="panel glass">
+                <div class="panel__head"><h3>Địa chỉ máy chủ</h3><span class="mono muted">IPv6 · IPv4</span></div>
+                <div class="addr" id="addr"></div>
+                <p class="panel__note" id="addrNote"></p>
+              </div>
               <div class="panel glass">
                 <div class="panel__head"><h3>Chứng chỉ máy chủ</h3><span class="mono muted">X.509</span></div>
                 <dl class="cert" id="cert"></dl>

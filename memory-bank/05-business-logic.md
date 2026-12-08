@@ -6,9 +6,14 @@ Mã nguồn: `src/services/pqcCheckService.js` (tổng hợp), `src/lib/tlsProbe
 
 1. `normalizeDomain(input)`: bỏ scheme, đường dẫn, thông tin đăng nhập, cổng; chuyển chữ thường; chuyển tên miền có dấu sang punycode; từ chối IP.
 2. `validatePort`: chỉ cho 443/8443, mặc định 443.
-3. `resolvePublicIp`: phân giải DNS (có timeout), **lọc bỏ** mọi IP nội bộ/đặc biệt, chọn IP công khai đầu tiên (ưu tiên IPv4). Không còn IP công khai nào → lỗi `not_public`.
-4. Chạy **song song 8 phép thử**. Mỗi phép kết nối tới **chính IP đã kiểm tra**, gửi SNI = tên miền.
-5. `analyze()` (hàm thuần, không I/O) → `status`, `score`, `grade`, `pqc`, `factors`, `recommendations`.
+3. `resolvePublicIp`: phân giải DNS (có timeout) bằng `dns.lookup` **và** hỏi thêm A/AAAA trực tiếp (`resolve4`/`resolve6`), gộp lại, **lọc bỏ** mọi IP nội bộ/đặc biệt, trả về `ipv4[]` và `ipv6[]`. Không còn IP công khai nào → lỗi `not_public`.
+4. `pickProbeIp` (**ưu tiên IPv6**, yêu cầu của chủ dự án 08/12/2026):
+   - Không có IPv6 → đo IPv4, `ipv6_status: "none"`.
+   - Chỉ có IPv6 → đo IPv6.
+   - Có cả hai → thử mở TCP tới IPv6 đầu tiên (tối đa 1,5 giây). Được → đo IPv6 (`"used"`). Không được → đo IPv4; lỗi kiểu `ENETUNREACH`/`EADDRNOTAVAIL`/`EAFNOSUPPORT` → `"no_route"` (máy đo không có IPv6), lỗi khác (timeout, từ chối…) → `"unreachable"` (IPv6 của máy chủ có vấn đề).
+   - Logic thuần, có test đủ 5 nhánh trong `test/unit.test.js`.
+5. Chạy **song song 8 phép thử**. Mỗi phép kết nối tới **chính IP đã kiểm tra**, gửi SNI = tên miền.
+6. `analyze()` (hàm thuần, không I/O) → `status`, `score`, `grade`, `pqc`, `factors`, `recommendations`.
 
 ## 8 phép thử (thứ tự cũng là thứ tự hiển thị)
 

@@ -1,0 +1,33 @@
+# Bản triển khai Netlify: trang tĩnh trong public/ + /api/* chạy bằng Netlify Function (netlify/functions/api.mjs).
+# Không có bước build: deploy bằng "npm run deploy" (xem memory-bank/07-deployment-infrastructure.md).
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+# Header bảo mật cho file tĩnh (function tự gắn header của nó, xem SECURITY_HEADERS trong src/lib/http.js).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://pq.cloudflareresearch.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+# Ảnh, font, thư viện vendor: cache 1 ngày. HTML/JS/CSS giữ mặc định của Netlify (luôn hỏi lại).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

@@ -4,10 +4,12 @@
  * Chạy 8 phép bắt tay TLS thật, tổng hợp kết luận, điểm sẵn sàng và khuyến nghị.
  */
 const { runProbe, PQ_GROUP } = require('../lib/tlsProbe');
-const { resolvePublicIp } = require('../lib/netGuard');
+const { resolvePublicIp, pickProbeIp, tcpReachable } = require('../lib/netGuard');
 const { normalizeDomain, domainSuffix, InputError } = require('../lib/domain');
 
 const CLASSICAL = ['X25519', 'P-256', 'P-384'];
+/** Thời gian chờ khi thử kết nối IPv6 trước lúc đo (ms). */
+const IPV6_REACH_TIMEOUT_MS = 1500;
 
 /** Định nghĩa các phép thử. Thứ tự này cũng là thứ tự hiển thị. */
 const PROBES = [
@@ -48,7 +50,11 @@ function validatePort(rawPort, allowedPorts) {
 async function checkDomain(input, opts) {
   const hostname = normalizeDomain(input.domain);
   const port = validatePort(input.port, opts.allowedPorts);
-  const { ip, allIps } = await resolvePublicIp(hostname, opts.dnsTimeoutMs);
+  const resolved = await resolvePublicIp(hostname, opts.dnsTimeoutMs);
+  // Ưu tiên đo qua IPv6; không vào được thì dùng IPv4 (lý do ghi ở ipv6_status).
+  const reachMs = Math.min(IPV6_REACH_TIMEOUT_MS, opts.probeTimeoutMs);
+  const target = await pickProbeIp(resolved, (addr) => tcpReachable(addr, port, reachMs));
+  const { ip } = target;
 
   const probes = await Promise.all(
     PROBES.map(async (def) => {
@@ -66,7 +72,12 @@ async function checkDomain(input, opts) {
     port,
     suffix: domainSuffix(hostname),
     ip,
-    all_ips: allIps.slice(0, 8),
+    ip_family: target.family,
+    ipv6_status: target.ipv6_status,
+    ipv6_error: target.ipv6_error,
+    ipv6: resolved.ipv6.slice(0, 8),
+    ipv4: resolved.ipv4.slice(0, 8),
+    all_ips: resolved.allIps.slice(0, 16),
     checked_at: new Date().toISOString(),
     ...analysis,
     probes,

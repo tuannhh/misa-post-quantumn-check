@@ -33,9 +33,28 @@ Trong app Claude Code, `.claude/launch.json` có cấu hình `pqc-shield` (cổn
 
 Cổng đích được phép kiểm tra (`443`, `8443`) cố định trong code, không đọc từ biến môi trường.
 
-## Triển khai thật (chưa làm)
+## Triển khai Netlify (đang chạy)
 
-Khi triển khai, cần lưu ý:
+- URL: **https://misa-pqc.netlify.app** · Admin: `https://app.netlify.com/projects/misa-pqc` · Site ID `6cb31460-726d-413f-adcd-ffedc3d66aa3` · team `tuanbui88vn`.
+- Cấu hình: `netlify.toml` (publish `public/`, functions `netlify/functions/`, bundler esbuild, header bảo mật + CSP cho file tĩnh). Function tự gắn header từ `SECURITY_HEADERS` (`src/lib/http.js`).
+- **Không có bước build** và **không nối với GitHub**: deploy thủ công từ máy bằng Netlify CLI (đã đăng nhập; CLI chạy qua `npx`):
+
+```powershell
+npm test
+npm run scan        # (khi muốn làm mới Radar) quét watchlist → data/history.json
+npm run snapshot    # tạo netlify/data/stats-snapshot.json (chỉ watchlist)
+npx -y netlify-cli deploy           # bản nháp: kiểm tra URL nháp trước
+npx -y netlify-cli deploy --prod    # lên production
+```
+
+- Thư mục đã link sẵn (`.netlify/state.json`, không commit). Máy khác: `npx -y netlify-cli link --id 6cb31460-726d-413f-adcd-ffedc3d66aa3`.
+- Kiểm tra sau deploy: `curl https://misa-pqc.netlify.app/api/health` phải thấy `openssl` ≥ 3.5; thử `/api/check?domain=misa.vn` (A+).
+- Netlify tự chèn script `/.netlify/scripts/hud` vào HTML; CSP của trang chặn inline code của script đó nên console có 2 lỗi CSP. Đây **không** phải lỗi của trang. Muốn hết lỗi thì tắt thanh công cụ (Netlify Drawer) trong cài đặt site trên Netlify.
+- Giới hạn của bản Netlify: xem bảng "Khác biệt của bản Netlify" trong `04-api-reference.md`.
+
+## Tự triển khai trên máy chủ riêng (chưa làm)
+
+Cần khi muốn đo được qua IPv6 hoặc lưu lịch sử. Lưu ý:
 1. Đặt sau reverse proxy có HTTPS (nginx/Caddy/CDN), bật `TRUST_PROXY=1`, `HOST=0.0.0.0` hoặc socket nội bộ.
 2. **Chạy một tiến trình duy nhất**: rate limit, cache và hàng chờ đều nằm trong bộ nhớ (xem `09`). Muốn chạy nhiều instance thì phải chuyển sang Redis hoặc tương đương.
 3. Gắn volume bền cho `data/` để giữ lịch sử.

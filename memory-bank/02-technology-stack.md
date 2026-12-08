@@ -10,7 +10,8 @@
 | Kiểm thử | `node --test` (có sẵn trong Node) | Không cần thêm thư viện. |
 | Frontend | HTML + CSS + ES modules thuần, không có bước build | Trang đơn, dễ triển khai tĩnh. |
 | Chuyển động | **GSAP 3.15.1** (core, ScrollTrigger, ScrambleTextPlugin), lưu sẵn ở `public/vendor/gsap/` | Tự phục vụ để CSP chỉ cần `script-src 'self'`. GSAP, kể cả plugin, miễn phí theo giấy phép chuẩn của GSAP. |
-| Font | Be Vietnam Pro, JetBrains Mono (Google Fonts) | Hiển thị tiếng Việt tốt; font mono cho phần "kỹ thuật". |
+| Font | **Inter** (chữ), JetBrains Mono (số liệu, mã), từ Google Fonts | Inter theo yêu cầu chủ dự án (08/12/2026, thay Be Vietnam Pro); có đủ dấu tiếng Việt. |
+| Hosting | **Netlify**: `public/` là trang tĩnh, `/api/*` là Netlify Function v2 (`netlify/functions/api.mjs`, bundler esbuild) | Runtime function là Node 24.22.3 / OpenSSL 3.5.9 (đã đo bằng `/api/health`), đủ cho X25519MLKEM768. |
 | Ảnh minh hoạ | Tạo bằng Codex imagegen, nén sang WebP | Bản gốc PNG nằm ở `design/source-images/`. |
 
 ## Sơ đồ kiến trúc
@@ -26,6 +27,11 @@ Trình duyệt ──GET /api/check──► server.js ─► routes/api.js ─�
    └──fetch──► pq.cloudflareresearch.com/cdn-cgi/trace   (kiểm tra trình duyệt người xem, không qua server)
 
 scripts/scan-watchlist.js ──► pqcCheckService ──► checkHistoryRepo (nhãn "watchlist")
+scripts/build-stats-snapshot.js ──► netlify/data/stats-snapshot.json (chỉ watchlist)
+
+Bản Netlify:
+Trình duyệt ──► misa-pqc.netlify.app/api/* ──► netlify/functions/api.mjs ──► pqcCheckService (dùng chung src/)
+                                                   └─ /api/stats trả netlify/data/stats-snapshot.json
 ```
 
 ## Cấu trúc thư mục
@@ -37,7 +43,10 @@ src/routes/api.js         Tầng HTTP cho /api/*
 src/services/             Nghiệp vụ: pqcCheckService, statsService
 src/repositories/         checkHistoryRepo (tầng duy nhất biết định dạng file)
 src/lib/                  domain, netGuard, tlsProbe, limits, http
-scripts/                  scan-watchlist.js + watchlist.txt
+scripts/                  scan-watchlist.js + watchlist.txt, build-stats-snapshot.js
+netlify/functions/api.mjs Tầng HTTP cho bản Netlify (thay routes/api.js)
+netlify/data/             stats-snapshot.json (Radar cho bản Netlify, được commit)
+netlify.toml              Cấu hình Netlify: thư mục publish/functions, header bảo mật
 test/unit.test.js         10 test đơn vị
 public/                   index.html, css/, js/, assets/, vendor/, manifest.webmanifest
 design/source-images/     Ảnh gốc (PNG) + bản sao logo MISA gốc

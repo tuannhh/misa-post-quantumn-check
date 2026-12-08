@@ -1,13 +1,15 @@
 {
   "name": "misa-post-quantumn-check",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "MISA PQC Shield — kiểm tra website đã dùng trao đổi khoá hậu lượng tử X25519MLKEM768 chưa, bằng bắt tay TLS thật.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/",
-    "scan": "node scripts/scan-watchlist.js"
+    "scan": "node scripts/scan-watchlist.js",
+    "snapshot": "node scripts/build-stats-snapshot.js",
+    "deploy": "npx -y netlify-cli deploy --prod"
   },
   "engines": {
     "node": ">=24"

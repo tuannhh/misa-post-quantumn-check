@@ -33,7 +33,12 @@ Kiểm tra một tên miền.
 {
   "data": {
     "domain": "misa.vn", "port": 443, "suffix": "vn",
-    "ip": "x.x.x.x", "all_ips": ["..."],          // chỉ IP công khai, tối đa 8
+    "ip": "x.x.x.x",                               // IP thực sự dùng để đo
+    "ip_family": 4,                                // 6 hoặc 4
+    "ipv6_status": "no_route",                     // used | none | no_route | unreachable (xem 05)
+    "ipv6_error": "EADDRNOTAVAIL",                 // mã lỗi khi thử IPv6, null nếu không có lỗi
+    "ipv6": ["2606:..."], "ipv4": ["104.x.x.x"],   // chỉ IP công khai, tối đa 8 mỗi loại
+    "all_ips": ["..."],                            // gộp, tối đa 16 (giữ cho tương thích)
     "checked_at": "ISO-8601",
     "status": "quantum_safe",                      // xem 05
     "score": 100, "grade": "A+",
@@ -50,8 +55,8 @@ Kiểm tra một tên miền.
     }],
     "certificate": {                                 // null nếu không lấy được
       "subject": "...", "issuer": "...", "not_before": "...", "not_after": "...",
-      "days_remaining": 60, "san": ["..."], "public_key_algorithm": "EC", "bits": 256,
-      "curve": "prime256v1", "signature_algorithm": "ecdsa-with-SHA256",
+      "days_remaining": 60, "san": ["..."], "public_key_algorithm": "EC", "public_key_bits": 256,
+      "public_key_curve": "prime256v1", "signature_algorithm": "ecdsa-with-SHA256",
       "pq_signature": false, "chain_length": 3
     },
     "cached": false
@@ -101,3 +106,19 @@ Thống kê công khai cho mục Radar. Header `Cache-Control: public, max-age=6
 ## `GET /api/health`
 
 `{ "data": { "status": "ok", "openssl": "3.5.9" } }`
+
+Bản Netlify trả thêm `node` và `status: "degraded"` nếu runtime có OpenSSL < 3.5.
+
+---
+
+## Khác biệt của bản Netlify (`netlify/functions/api.mjs`)
+
+| Điểm | Server Node | Netlify |
+|---|---|---|
+| `/api/stats` | Tính từ `data/history.json`, `max-age=60` | Trả `netlify/data/stats-snapshot.json` (chỉ watchlist), `max-age=300` |
+| Lưu lịch sử | Có (`source: "user"`) | **Không** lưu gì |
+| Rate limit / cache | Trong bộ nhớ tiến trình | Trong bộ nhớ **từng instance** (yếu hơn) |
+| Semaphore / gộp request trùng | Có | Không (mỗi instance xử lý 1 request) |
+| Timeout | DNS 4 s, mỗi phép thử 7 s | DNS 3 s, mỗi phép thử 5 s (vừa giới hạn thời gian function) |
+| OpenSSL < 3.5 | Server không khởi động | `/api/check` trả `503 runtime_unsupported` |
+| IPv6 | Đo qua IPv6 nếu máy có IPv6 | Lambda không có IPv6 ra ngoài → luôn `ipv6_status: "no_route"`, đo qua IPv4 |

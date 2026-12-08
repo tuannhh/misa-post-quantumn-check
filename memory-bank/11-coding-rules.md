@@ -6,6 +6,8 @@
 
 1. **Logo MISA phải dùng y nguyên file `D:\Logo\Logo MISA.png`** (bản sao: `public/assets/brand/logo-misa.png`, `design/source-images/Logo-MISA-original.png`). **Không tách nền, không đổi màu, không cắt, không vẽ lại.** Chỉ được đổi kích thước hiển thị bằng CSS (giữ tỉ lệ `width: auto`). Khi thay logo, kiểm tra bằng `cmp` rằng file trùng byte với file gốc.
 
+2a. Font chữ chính là **Inter** (yêu cầu chủ dự án). JetBrains Mono chỉ cho số liệu/mã.
+
 ## Backend
 
 2. Không thêm dependency npm nếu chưa hỏi chủ dự án. Ưu tiên module có sẵn của Node.
@@ -14,7 +16,9 @@
 5. Phản hồi API luôn là `{ data }` hoặc `{ error: { code, message } }`; message tiếng Việt, không lộ stack trace.
 6. **Mọi kết nối ra ngoài** phải đi qua `resolvePublicIp()` rồi kết nối bằng IP đã kiểm tra. Không thêm cổng đích mới nếu chưa đánh giá rủi ro quét cổng.
 7. Giữ `analyze()`, `buildStats()` là hàm thuần để test được. Đổi luật điểm/kết luận thì cập nhật test **và** `05-business-logic.md`.
-8. Không lưu thêm dữ liệu cá nhân vào lịch sử. Không bao giờ hiện tên miền `source: "user"` trong API công khai.
+8. Không lưu thêm dữ liệu cá nhân vào lịch sử. Không bao giờ hiện tên miền `source: "user"` trong API công khai. Repo đang public: không commit `data/`; snapshot Netlify chỉ tạo bằng `npm run snapshot` (đã lọc watchlist).
+8a. Logic nghiệp vụ chỉ viết trong `src/`. `netlify/functions/api.mjs` và `src/routes/api.js` chỉ là tầng HTTP; đổi hành vi API thì sửa **cả hai** cho khớp và cập nhật bảng khác biệt trong `04-api-reference.md`.
+8b. Giữ quy tắc ưu tiên IPv6 khi chọn IP đo (`pickProbeIp`); muốn đổi thì hỏi chủ dự án.
 
 ## Frontend
 

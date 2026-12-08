@@ -1,0 +1,438 @@
+{
+  "total": 48,
+  "concluded": 48,
+  "pq_supported": 11,
+  "pq_rate": 22.9,
+  "by_status": {
+    "quantum_safe": 11,
+    "partial": 0,
+    "classical": 24,
+    "legacy": 13,
+    "unreachable": 0
+  },
+  "suffixes": [
+    {
+      "name": "vn",
+      "total": 24,
+      "pq": 5,
+      "pq_rate": 20.8
+    },
+    {
+      "name": "com.vn",
+      "total": 16,
+      "pq": 5,
+      "pq_rate": 31.3
+    },
+    {
+      "name": "com",
+      "total": 4,
+      "pq": 1,
+      "pq_rate": 25
+    },
+    {
+      "name": "edu.vn",
+      "total": 2,
+      "pq": 0,
+      "pq_rate": 0
+    },
+    {
+      "name": "net",
+      "total": 1,
+      "pq": 0,
+      "pq_rate": 0
+    },
+    {
+      "name": "gov.vn",
+      "total": 1,
+      "pq": 0,
+      "pq_rate": 0
+    }
+  ],
+  "watchlist": [
+    {
+      "domain": "amis.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:18.048Z"
+    },
+    {
+      "domain": "be.com.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:21.378Z"
+    },
+    {
+      "domain": "dantri.com.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:19.105Z"
+    },
+    {
+      "domain": "fptshop.com.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:20.104Z"
+    },
+    {
+      "domain": "misa.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T04:16:32.471Z"
+    },
+    {
+      "domain": "mobifone.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:20.970Z"
+    },
+    {
+      "domain": "vietnamairlines.com",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:20.992Z"
+    },
+    {
+      "domain": "vnetwork.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:20.510Z"
+    },
+    {
+      "domain": "vpbank.com.vn",
+      "status": "quantum_safe",
+      "score": 100,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:18.483Z"
+    },
+    {
+      "domain": "meinvoice.vn",
+      "status": "quantum_safe",
+      "score": 90,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:17.941Z"
+    },
+    {
+      "domain": "vietcombank.com.vn",
+      "status": "quantum_safe",
+      "score": 90,
+      "grade": "A+",
+      "kx_group": "X25519MLKEM768",
+      "checked_at": "2026-12-08T03:44:18.114Z"
+    },
+    {
+      "domain": "24h.com.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.730Z"
+    },
+    {
+      "domain": "baochinhphu.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.863Z"
+    },
+    {
+      "domain": "cafef.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.448Z"
+    },
+    {
+      "domain": "cellphones.com.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:20.231Z"
+    },
+    {
+      "domain": "chinhphu.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:21.274Z"
+    },
+    {
+      "domain": "fpt.com.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:20.376Z"
+    },
+    {
+      "domain": "genk.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.602Z"
+    },
+    {
+      "domain": "hust.edu.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:22.410Z"
+    },
+    {
+      "domain": "kenh14.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.631Z"
+    },
+    {
+      "domain": "mbbank.com.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:18.294Z"
+    },
+    {
+      "domain": "momo.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:18.983Z"
+    },
+    {
+      "domain": "shopee.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.893Z"
+    },
+    {
+      "domain": "thanhnien.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.491Z"
+    },
+    {
+      "domain": "tiki.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.849Z"
+    },
+    {
+      "domain": "tpb.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:18.679Z"
+    },
+    {
+      "domain": "tuoitre.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.115Z"
+    },
+    {
+      "domain": "viettel.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:20.181Z"
+    },
+    {
+      "domain": "vnexpress.net",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:55:40.988Z"
+    },
+    {
+      "domain": "vng.com.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:20.735Z"
+    },
+    {
+      "domain": "vnpay.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.074Z"
+    },
+    {
+      "domain": "vnu.edu.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:21.808Z"
+    },
+    {
+      "domain": "znews.vn",
+      "status": "classical",
+      "score": 25,
+      "grade": "D",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:19.487Z"
+    },
+    {
+      "domain": "vietinbank.vn",
+      "status": "classical",
+      "score": 20,
+      "grade": "F",
+      "kx_group": "X25519",
+      "checked_at": "2026-12-08T03:44:18.925Z"
+    },
+    {
+      "domain": "misa.com.vn",
+      "status": "classical",
+      "score": 15,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:17.960Z"
+    },
+    {
+      "domain": "acb.com.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:18.792Z"
+    },
+    {
+      "domain": "agribank.com.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:18.772Z"
+    },
+    {
+      "domain": "bidv.com.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:18.324Z"
+    },
+    {
+      "domain": "bkav.com.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:21.412Z"
+    },
+    {
+      "domain": "dichvucong.gov.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:21.529Z"
+    },
+    {
+      "domain": "dienmayxanh.com",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:20.400Z"
+    },
+    {
+      "domain": "lazada.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:20.162Z"
+    },
+    {
+      "domain": "techcombank.com.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:18.177Z"
+    },
+    {
+      "domain": "thegioididong.com",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:20.134Z"
+    },
+    {
+      "domain": "vietjetair.com",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:21.143Z"
+    },
+    {
+      "domain": "vietnamnet.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:19.382Z"
+    },
+    {
+      "domain": "vnpt.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:20.262Z"
+    },
+    {
+      "domain": "zalopay.vn",
+      "status": "legacy",
+      "score": 5,
+      "grade": "F",
+      "kx_group": null,
+      "checked_at": "2026-12-08T03:44:18.979Z"
+    }
+  ],
+  "updated_at": "2026-12-08T04:16:32.471Z"
+}

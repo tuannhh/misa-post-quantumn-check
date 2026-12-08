@@ -1,5 +1,5 @@
 # Dữ liệu khi chạy (có tên miền người dùng tự kiểm tra)
-data/
+/data/
 *.tmp
 
 node_modules/
@@ -12,3 +12,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Netlify CLI
+.netlify/

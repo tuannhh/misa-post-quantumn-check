@@ -39,7 +39,7 @@
 
   /* ---------- Tab bar dưới ---------- */
   .tabbar {
-    position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end;
+    position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end;
     height: calc(var(--tabbar-h) + var(--safe-bottom)); padding: 0 8px var(--safe-bottom);
     background: rgba(7, 10, 18, 0.86); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
     border-top: 1px solid var(--line);
@@ -82,7 +82,7 @@
   .eyebrow { font-size: 9.5px; letter-spacing: 0.16em; padding: 6px 11px; }
   .hero__title { font-size: 36px; margin: 16px 0 12px; }
   .hero__lead { font-size: 15px; margin-bottom: 20px; }
-  .hero__cta { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .hero__cta .btn { width: 100%; --h: 54px; border-radius: 16px; }
   .hero__facts { margin: 20px calc(-1 * var(--m-pad)) 0; padding: 0 var(--m-pad) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m-pad); scrollbar-width: none; }
   .hero__facts::-webkit-scrollbar { display: none; }
@@ -110,19 +110,20 @@
   .check .section-head .h2 { font-size: 26px; }
   .scanner { padding: 20px 16px 18px; }
   .scanner__frame i { width: 16px; height: 16px; }
-  .scanner__form { grid-template-columns: 1fr; gap: 14px; }
+  .scanner__form { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .scanner__form > *, .scanner .seg span { min-width: 0; }
   .field__wrap { height: 58px; border-radius: 16px; }
   .field__prefix { font-size: 13px; padding-left: 14px; }
   .field input { font-size: 17px; }
   .seg { width: 100%; }
-  .scanner fieldset.seg { display: grid; grid-template-columns: 1fr 1fr; height: 52px; margin-top: 24px; padding: 4px; }
+  .scanner fieldset.seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 52px; margin-top: 24px; padding: 4px; }
   .scanner .seg label { display: block; height: 100%; }
   .btn--scan { width: 100%; --h: 58px; border-radius: 16px; font-size: 17px; }
   .scanner__hint { font-size: 13px; }
   .scanner__legal { margin-left: 0; width: 100%; }
-  .scanning { grid-template-columns: 1fr; justify-items: center; gap: 18px; text-align: center; }
+  .scanning { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; }
   .radar { width: 150px; height: 150px; }
-  .scanning__steps { grid-template-columns: 1fr; text-align: left; }
+  .scanning__steps { grid-template-columns: minmax(0, 1fr); text-align: left; }
   .result-reopen { display: flex; width: 100%; margin-top: 14px; }
 
   /* Kết quả dạng bottom sheet */
@@ -143,17 +144,17 @@
   .sheet-close { margin-top: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.05); display: grid; place-items: center; cursor: pointer; }
   .sheet-close svg { width: 16px; height: 16px; }
 
-  .verdict { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; padding: 22px 16px; }
+  .verdict { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 14px; padding: 22px 16px; }
   .gauge { width: 170px; height: 170px; }
   .gauge__grade { font-size: 50px; }
   .verdict__title { font-size: 22px; margin: 12px 0 6px; }
   .verdict__text { font-size: 14px; }
   .verdict__meta { font-size: 11px; line-height: 1.6; }
-  .verdict__actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .verdict__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .verdict__actions .btn { width: 100%; --h: 42px; border-radius: 12px; }
   .verdict__actions [data-action="recheck"] { grid-column: span 2; }
   .hybrid { padding: 16px; }
-  .hybrid__flow { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 22px 10px; position: relative; }
+  .hybrid__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 22px 10px; position: relative; }
   #legClassic { grid-column: 1; grid-row: 1; }
   #legPq { grid-column: 2; grid-row: 1; }
   .hybrid__wire { display: none; }
@@ -163,26 +164,27 @@
   .hybrid__node { padding: 12px; }
   .hybrid__node span { font-size: 13px; }
   .hybrid__node small { font-size: 11px; }
-  .checks { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .check-card { padding: 14px; }
-  .check-card h4 { font-size: 14px; margin-top: 8px; }
+  .check-card h4 { font-size: 14px; margin-top: 8px; overflow-wrap: anywhere; }
+  .verdict > *, .checks > *, .verdict__actions > *, .hybrid__flow > * { min-width: 0; }
   .check-card p { font-size: 12px; }
-  .grid-2 { grid-template-columns: 1fr; gap: 14px; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .stack { gap: 14px; }
   .panel { padding: 16px; }
-  .probe { grid-template-columns: 26px 1fr; padding: 12px; }
+  .probe { grid-template-columns: 26px minmax(0, 1fr); padding: 12px; }
   .probe__res { grid-column: 2; text-align: left; margin-top: 4px; }
-  .cert { grid-template-columns: 1fr; gap: 2px; }
+  .cert { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .cert dt { margin-top: 10px; font-size: 12px; }
 
   /* ---------- Stats ---------- */
-  .stats__grid { grid-template-columns: 1fr; gap: 14px; }
+  .stats__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .stats__donut-card { grid-row: auto; }
   .donut { width: 200px; height: 200px; }
   .donut__center b { font-size: 38px; }
-  .board { grid-template-columns: 1fr; max-height: none; overflow: visible; }
+  .board { grid-template-columns: minmax(0, 1fr); max-height: none; overflow: visible; }
   .board li { padding: 12px; }
-  .bars { grid-template-columns: 1fr; }
+  .bars { grid-template-columns: minmax(0, 1fr); }
   .stats__board .panel__head { flex-wrap: wrap; }
 
   /* ---------- Learn ---------- */
@@ -201,12 +203,25 @@
   .know__panels h3 { font-size: 20px; }
   .know__panels p, .note, .checklist li { font-size: 14px; }
   th, td { padding: 10px 12px; font-size: 13px; }
-  .cond, .client-grid, .scope { grid-template-columns: 1fr; }
-  .gloss { grid-template-columns: 1fr; gap: 10px; }
+  /* Bảng kiến thức → thẻ xếp dọc: mỗi hàng 1 thẻ, ô đầu là tiêu đề, các ô sau có nhãn cột (data-label do app.js gắn). */
+  .know__panels .table-wrap { overflow: visible; border: 0; border-radius: 0; margin: 16px 0; }
+  .know__panels table, .know__panels tbody, .know__panels tr, .know__panels td { display: block; width: 100%; }
+  .know__panels thead { display: none; }
+  .know__panels tr { margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.02); }
+  .know__panels tr.hl { border-color: rgba(52, 245, 176, 0.45); background: rgba(52, 245, 176, 0.06); }
+  .know__panels td { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 10px; padding: 5px 0; border: 0; overflow-wrap: anywhere; }
+  .know__panels td::before { content: attr(data-label); color: var(--dim); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
+  .know__panels td:first-child { grid-template-columns: minmax(0, 1fr); padding: 0 0 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-weight: 600; }
+  .know__panels td:first-child::before { display: none; }
+  .know__panels tr.hl td { background: none; }
+  /* Khối cấu hình tự xuống dòng thay vì cuộn ngang; nút Sao chép vẫn chép bản gốc. */
+  .code pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; font-size: 12.5px; padding: 14px; }
+  .cond, .client-grid, .scope { grid-template-columns: minmax(0, 1fr); }
+  .gloss { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .term { padding: 16px; }
   .term:hover { transform: none; }
   .footer { padding: 30px 0 20px; background: none; }
-  .footer__inner { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: minmax(0, 1fr); }
 
   .toast { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 16px); max-width: calc(100% - 32px); text-align: center; }
 }

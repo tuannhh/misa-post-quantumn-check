@@ -82,7 +82,9 @@ Mỗi mục gồm: **Triệu chứng** → **Nguyên nhân gốc rễ** → **C�
 
 **Cách xử lý:** Dùng `grid-template-columns: minmax(0, 1fr)` và `min-width: 0` cho phần tử con (`.result`, `.know`, `.panel`, `.probe > div`…).
 
-**Bài học:** Mọi lưới chứa phần tử cuộn ngang hoặc bảng: dùng `minmax(0, 1fr)`. Sau khi sửa mobile, kiểm tra `document.documentElement.scrollWidth === clientWidth` ở **mọi tab**.
+**Lần 2 (08/12/2026):** Ở 320px lỗi lặp lại ở form quét (`.scanner__form`) và trong bottom sheet (`.verdict`, `.checks`, `.grid-2`). Đã sửa **toàn bộ** `grid-template-columns` trong `mobile.css` sang `minmax(0, …)` thay vì vá từng chỗ. Ngoài ra bảng trong tab Kiến thức tuy không làm trang tràn nhưng phải vuốt ngang trong khung → chuyển thành thẻ xếp dọc.
+
+**Bài học:** Mọi lưới chứa phần tử cuộn ngang hoặc bảng: dùng `minmax(0, 1fr)`. Sau khi sửa mobile, kiểm tra `document.documentElement.scrollWidth === clientWidth` ở **mọi tab** và **trong bottom sheet**, ở cả 320px. Phần `scrollWidth` dư do quầng sáng trang trí (`::after` định vị tuyệt đối trong khối `overflow: hidden`) không phải lỗi.
 
 ---
 
@@ -109,3 +111,49 @@ Mỗi mục gồm: **Triệu chứng** → **Nguyên nhân gốc rễ** → **C�
 **Nguyên nhân gốc rễ:** Tab nền bị trình duyệt giảm `requestAnimationFrame`, nên GSAP không chạy tiếp.
 
 **Cách xử lý:** Khi kiểm tra tự động, hiện tab lên trước, hoặc tua nhanh các timeline GSAP bằng script trong console trước khi chụp. Không sửa code sản phẩm vì lý do này.
+
+---
+
+## 11. `dns.lookup` giấu bản ghi AAAA khi máy đo không có IPv6
+
+**Triệu chứng:** Trên máy local, `misa.vn`/`google.com` hiện 0 địa chỉ IPv6 dù tên miền có AAAA (trên Netlify lại thấy).
+
+**Nguyên nhân gốc rễ:** `dns.lookup` dùng `getaddrinfo` của hệ điều hành; khi máy không có địa chỉ IPv6, hệ điều hành bỏ bản ghi AAAA khỏi kết quả.
+
+**Cách xử lý:** Hỏi thêm `dns.resolve4`/`dns.resolve6` (truy vấn thẳng máy chủ DNS) rồi gộp (`resolvePublicIp` trong `src/lib/netGuard.js`). Mọi địa chỉ vẫn qua `isPublicIp`.
+
+**Bài học:** Muốn *liệt kê* bản ghi DNS thì dùng `dns.resolve*`; `dns.lookup` chỉ cho biết máy này *kết nối được* tới đâu.
+
+---
+
+## 12. Netlify Function (AWS Lambda) báo sai lỗi cho tên miền không tồn tại
+
+**Triệu chứng:** Trên Netlify, tên miền không tồn tại trả `503 dns_unavailable` ("thử lại sau") thay vì `422 dns_failed`. Local thì đúng.
+
+**Nguyên nhân gốc rễ:** Resolver hệ thống trong Lambda không trả `ENOTFOUND`/`ENODATA` cho tên miền không tồn tại như máy thường.
+
+**Cách xử lý:** Khi `dns.lookup` lỗi với mã khác, gọi `confirmNotFound()`: hỏi thẳng A và AAAA; cả hai đều `ENOTFOUND`/`ENODATA` thì mới kết luận "không tồn tại". Các lỗi còn lại vẫn là `dns_unavailable` và được ghi log kèm mã lỗi.
+
+**Bài học:** Đừng dựa vào mã lỗi của `getaddrinfo` để phân loại; mỗi môi trường trả khác nhau. Luôn thử ca lỗi trên môi trường thật sau khi deploy.
+
+---
+
+## 13. Netlify Function không có IPv6 ra ngoài
+
+**Triệu chứng:** Trên Netlify, mọi tên miền có IPv6 đều ra `ipv6_status: "no_route"`, `ipv6_error: "EADDRNOTAVAIL"`.
+
+**Nguyên nhân gốc rễ:** Function chạy trên AWS Lambda, không có đường IPv6 ra Internet. Đã đo thực tế ngày 08/12/2026.
+
+**Cách xử lý:** Không sửa được trong code. Trang vẫn liệt kê đủ IPv6/IPv4, tự đo qua IPv4 và ghi rõ lý do. Muốn đo thật qua IPv6 phải chạy server Node (`npm start`) trên máy chủ có IPv6.
+
+**Bài học:** Kiểm tra khả năng mạng của nền tảng serverless (IPv6, cổng ra) trước khi hứa tính năng phụ thuộc vào nó.
+
+---
+
+## 14. Tên `config` bị trùng trong Netlify Function v2
+
+**Triệu chứng:** Lỗi khai báo trùng khi bundle `netlify/functions/api.mjs`.
+
+**Nguyên nhân gốc rễ:** Netlify Functions v2 yêu cầu `export const config = { path }`, trùng với tên biến khi `import config from '../../src/config'`.
+
+**Cách xử lý:** Import cấu hình ứng dụng với tên `appConfig`.

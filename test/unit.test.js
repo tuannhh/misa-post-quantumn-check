@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { normalizeDomain, domainSuffix } = require('../src/lib/domain');
-const { isPublicIp } = require('../src/lib/netGuard');
+const { isPublicIp, pickProbeIp } = require('../src/lib/netGuard');
 const { analyze, validatePort, SCORE_WEIGHTS } = require('../src/services/pqcCheckService');
 const { buildStats } = require('../src/services/statsService');
 const { FixedWindowRateLimiter } = require('../src/lib/limits');
@@ -98,4 +98,19 @@ test('FixedWindowRateLimiter: chặn khi vượt giới hạn', () => {
   assert.equal(third.allowed, false);
   assert.ok(third.retryAfterSec > 0);
   assert.equal(l.take('other').allowed, true);
+});
+
+test('pickProbeIp: ưu tiên IPv6, chuyển IPv4 khi không vào được và ghi lý do', async () => {
+  const v4 = ['1.1.1.1'];
+  const v6 = ['2606:4700:4700::1111'];
+  const ok = async () => ({ ok: true });
+  const noRoute = async () => ({ ok: false, code: 'ENETUNREACH' });
+  const timeout = async () => ({ ok: false, code: 'ETIMEDOUT' });
+  const never = async () => { throw new Error('không được gọi'); };
+
+  assert.deepEqual(await pickProbeIp({ ipv4: v4, ipv6: v6 }, ok), { ip: v6[0], family: 6, ipv6_status: 'used', ipv6_error: null });
+  assert.deepEqual(await pickProbeIp({ ipv4: v4, ipv6: v6 }, noRoute), { ip: v4[0], family: 4, ipv6_status: 'no_route', ipv6_error: 'ENETUNREACH' });
+  assert.deepEqual(await pickProbeIp({ ipv4: v4, ipv6: v6 }, timeout), { ip: v4[0], family: 4, ipv6_status: 'unreachable', ipv6_error: 'ETIMEDOUT' });
+  assert.deepEqual(await pickProbeIp({ ipv4: v4, ipv6: [] }, never), { ip: v4[0], family: 4, ipv6_status: 'none', ipv6_error: null });
+  assert.deepEqual(await pickProbeIp({ ipv4: [], ipv6: v6 }, never), { ip: v6[0], family: 6, ipv6_status: 'used', ipv6_error: null });
 });

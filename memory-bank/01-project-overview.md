@@ -32,10 +32,10 @@ Không có đăng nhập, không có vai trò người dùng.
 
 | Môi trường | Trạng thái |
 |---|---|
-| Phát triển (local) | `http://127.0.0.1:5180`, chạy bằng `npm start` |
-| Kiểm thử / Sản xuất | **Chưa triển khai.** Khi triển khai, xem `07-deployment-infrastructure.md` |
+| Phát triển (local) | `http://127.0.0.1:5180`, chạy bằng `npm start` (server Node đầy đủ, có lưu lịch sử) |
+| Sản xuất | **https://misa-pqc.netlify.app**: Netlify, site `misa-pqc` (team `tuanbui88vn`). Trang tĩnh + Netlify Function. Khác biệt với bản local: xem `07-deployment-infrastructure.md` |
 
 ## Thông tin repo
 
 - Thư mục: `D:\MISA-project\misa-post-quantumn-check` (được Google Drive đồng bộ).
-- GitHub: `tuannhh/misa-post-quantumn-check` (private).
+- GitHub: `tuannhh/misa-post-quantumn-check` (**public**).

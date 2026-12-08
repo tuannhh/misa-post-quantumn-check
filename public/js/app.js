@@ -248,6 +248,13 @@ function initKnowledge() {
       select(next);
     });
   });
+  // Gắn nhãn cột cho từng ô để bảng hiện thành thẻ xếp dọc trên mobile (xem mobile.css).
+  $$('.know__panels table').forEach((table) => {
+    const labels = $$('thead th', table).map((th) => th.textContent.trim());
+    $$('tbody tr', table).forEach((tr) => {
+      [...tr.cells].forEach((td, i) => { if (labels[i]) td.dataset.label = labels[i]; });
+    });
+  });
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(b.dataset.copy);
