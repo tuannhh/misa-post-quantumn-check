@@ -68,6 +68,8 @@
   .section-head .lead { font-size: 14.5px; }
   .kicker { font-size: 10.5px; margin-bottom: 8px; }
   .h2 { font-size: 26px; text-wrap: pretty; }
+  /* 2 dòng cố định: co theo bề rộng để dòng dài nhất (~12,3em) không tràn ở 320px */
+  .threat__copy .h2--lines { font-size: min(26px, 7.1vw); }
   .lead { font-size: 15px; }
   .glass { border-radius: 20px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   button, .btn, .chip { touch-action: manipulation; }

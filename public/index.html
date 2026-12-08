@@ -123,7 +123,7 @@
         </div>
         <div class="threat__copy">
           <div class="kicker mono">01 / MỐI ĐE DOẠ</div>
-          <h2 class="h2 reveal" id="threatTitle">Cuộc tấn công đã bắt đầu, <span class="grad">chỉ là chưa mở khoá</span></h2>
+          <h2 class="h2 h2--lines reveal" id="threatTitle"><span class="h2__line">Cuộc tấn công đã bắt đầu,</span> <span class="h2__line grad">chỉ là chưa mở khoá</span></h2>
           <p class="lead reveal">Chưa có máy tính lượng tử nào đủ mạnh để phá mã hoá hiện nay. Nhưng lưu lượng mã hoá đi qua Internet có thể bị sao chép và cất giữ — chờ ngày giải mã. Hồ sơ y tế, tài chính, bí mật kinh doanh cần giữ kín nhiều năm đều nằm trong vùng rủi ro.</p>
           <ol class="steps">
             <li class="step reveal"><span class="step__n mono">T0</span><div><h3>Thu thập</h3><p>Kẻ tấn công ghi lại các phiên TLS chỉ dùng trao đổi khoá cổ điển (X25519, ECDH).</p></div></li>
@@ -379,14 +379,16 @@
                 <li>Bật TLS 1.3 — không cần tắt TLS 1.2 để có PQ.</li>
                 <li>Thành phần kết thúc TLS phải có nhóm lai: OpenSSL ≥ 3.5 (nginx/Apache liên kết đúng bản), Go ≥ 1.24, Windows Server 2025 đã bật, hoặc CDN/cân bằng tải đã bật. Kiểm tra bằng <span class="mono">nginx -V</span>.</li>
                 <li>Rà các dòng ghi cứng danh sách nhóm — chúng âm thầm tắt nhóm lai.</li>
+                <li>Muốn máy chủ <b>chủ động đòi PQ</b> kể cả khi client gửi khoá X25519 trước: đặt PQ ở bậc riêng bằng dấu <span class="mono">/</span> (OpenSSL ≥ 3.5), hoặc bỏ hẳn dòng <span class="mono">ssl_ecdh_curve</span> để dùng mặc định của OpenSSL 3.5. Viết bằng dấu <span class="mono">:</span> chỉ là “hỗ trợ”, không ép.</li>
                 <li>Giữ nhóm cổ điển làm dự phòng cho client cũ.</li>
                 <li>Thiết bị trung gian phải đọc được ClientHello lớn, trải trên nhiều gói TCP.</li>
               </ul>
               <div class="code glass">
-                <div class="code__bar mono"><span>nginx.conf</span><button type="button" class="code__copy" data-copy="ssl_protocols  TLSv1.2 TLSv1.3;&#10;ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;">Sao chép</button></div>
+                <div class="code__bar mono"><span>nginx.conf</span><button type="button" class="code__copy" data-copy="ssl_protocols  TLSv1.2 TLSv1.3;&#10;ssl_ecdh_curve X25519MLKEM768/X25519:prime256v1:secp384r1;">Sao chép</button></div>
 <pre class="mono"><span class="c"># nginx + OpenSSL ≥ 3.5</span>
 <span class="k">ssl_protocols</span>  TLSv1.2 TLSv1.3;
-<span class="k">ssl_ecdh_curve</span> <span class="s">X25519MLKEM768</span>:X25519:prime256v1:secp384r1;</pre>
+<span class="c"># "/" tách bậc: PQ đứng riêng bậc đầu → máy chủ chủ động xin PQ (HelloRetryRequest)</span>
+<span class="k">ssl_ecdh_curve</span> <span class="s">X25519MLKEM768</span>/X25519:prime256v1:secp384r1;</pre>
               </div>
             </article>
 

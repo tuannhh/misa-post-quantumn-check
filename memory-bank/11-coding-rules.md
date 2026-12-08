@@ -26,6 +26,7 @@
 10. Không thêm script/style từ CDN ngoài; nếu cần, tự phục vụ trong `public/vendor/` và giữ CSP.
 11. Hiệu ứng xuất hiện dùng `gsap.fromTo` + `once: true` (xem bẫy 5 ở `09`). Tôn trọng `prefers-reduced-motion`.
 12. Lưới CSS chứa nội dung có thể rộng (bảng, chip cuộn ngang): dùng `minmax(0, 1fr)` + `min-width: 0`.
+12a. Tiêu đề cần ngắt dòng cố định: bọc mỗi dòng trong `.h2__line` (lớp `.h2--lines`), đặt cỡ chữ theo bề rộng và đo dòng dài nhất ở 320px.
 13. Làm desktop trước, sau đó mobile. Mobile phải giữ trải nghiệm app native (tabbar, bottom sheet). Mỗi lần sửa giao diện phải kiểm tra ở 1440px và 375px, và kiểm tra không tràn ngang ở **cả 4 tab** mobile.
 
 ## Quy trình

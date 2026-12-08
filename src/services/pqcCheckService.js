@@ -165,7 +165,7 @@ function recommend({ status, pqc, tls12, tls13, certificate, factors }) {
     out.push({ level: 'warn', text: 'Máy chủ hỗ trợ nhưng chưa ưu tiên X25519MLKEM768. Đưa nhóm này lên đầu danh sách nhóm.' });
   }
   if (pqc.supported && !pqc.enforced) {
-    out.push({ level: 'info', text: 'Có thể cấu hình để máy chủ chủ động xin client gửi lại khoá PQ (HelloRetryRequest) khi client đưa X25519 trước.' });
+    out.push({ level: 'info', text: 'Máy chủ chưa chủ động đòi PQ khi client gửi khoá X25519 trước. Với OpenSSL ≥ 3.5 (nginx): tách PQ thành bậc riêng bằng dấu "/", ví dụ "ssl_ecdh_curve X25519MLKEM768/X25519:prime256v1;", hoặc bỏ dòng ssl_ecdh_curve để dùng mặc định. Viết bằng dấu ":" chỉ là hỗ trợ, không ép.' });
   }
   if (pqc.supported && !pqc.classical_fallback) {
     out.push({ level: 'warn', text: 'Client chưa hỗ trợ PQ đang không kết nối được bằng TLS 1.3. Giữ nhóm cổ điển làm dự phòng.' });

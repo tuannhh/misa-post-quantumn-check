@@ -48,7 +48,7 @@ Xét theo thứ tự, gặp điều kiện nào trước thì dừng:
 |---|---|---|
 | `supported` | 45 | `pq_only` dùng PQ |
 | `preferred` | 20 | `browser_like` dùng PQ |
-| `enforced` | 10 | `classical_first` dùng PQ (có HRR) |
+| `enforced` | 10 | `classical_first` dùng PQ (có HRR). Máy chủ OpenSSL cần PQ ở bậc riêng (`X25519MLKEM768/…`), xem bẫy 15 |
 | `classical_fallback` | 10 | `classical_only` thành công |
 | `aes256` | 5 | `aes256_gcm` thành công |
 | `chacha20` | 5 | `chacha20` thành công |

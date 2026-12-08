@@ -157,3 +157,25 @@ Mỗi mục gồm: **Triệu chứng** → **Nguyên nhân gốc rễ** → **C�
 **Nguyên nhân gốc rễ:** Netlify Functions v2 yêu cầu `export const config = { path }`, trùng với tên biến khi `import config from '../../src/config'`.
 
 **Cách xử lý:** Import cấu hình ứng dụng với tên `appConfig`.
+
+---
+
+## 15. Viết nhóm bằng dấu `:` chỉ là "hỗ trợ" PQ, không "ép" PQ
+
+**Triệu chứng:** Mẫu nginx trong tab Kiến thức (`ssl_ecdh_curve X25519MLKEM768:X25519:…`) cho kết quả PQ khi client đưa PQ trước, nhưng trượt phép thử `enforced` (client gửi khoá X25519 trước).
+
+**Nguyên nhân gốc rễ:** Từ OpenSSL 3.5, danh sách nhóm chia **bậc** bằng dấu `/`. Trong cùng một bậc (nối bằng `:`), máy chủ nhận ngay key share client đã gửi. Chỉ khi PQ đứng ở **bậc riêng** phía trước, máy chủ mới gửi HelloRetryRequest để đòi khoá PQ. Mặc định của OpenSSL 3.5 đã đặt PQ ở bậc đầu.
+
+**Đã đo (08/12/2026, Node/OpenSSL 3.5.9, máy chủ thử tại chỗ), client gửi `X25519:X25519MLKEM768`:**
+
+| Danh sách nhóm của máy chủ | Kết quả |
+|---|---|
+| `X25519MLKEM768:X25519:prime256v1` | X25519 (không ép) |
+| `X25519MLKEM768/X25519:prime256v1` | X25519MLKEM768 (ép) |
+| Mặc định OpenSSL 3.5 | X25519MLKEM768 (ép) |
+
+Client chỉ hỗ trợ X25519 vẫn kết nối được bằng X25519 ở cả ba cấu hình.
+
+**Cách xử lý:** Đổi mẫu nginx và khuyến nghị `enforced` sang dạng `X25519MLKEM768/X25519:prime256v1:secp384r1`.
+
+**Bài học:** Thứ tự trong danh sách nhóm không đủ để ép PQ; phải tách bậc. Tài liệu F5 BIG-IP (17.5.1) không nói gì về việc ép nhóm hay HRR.

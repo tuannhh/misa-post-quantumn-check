@@ -24,3 +24,8 @@ Ghi theo thời gian: **làm gì** và **vì sao**.
 - **Triển khai Netlify** tại `misa-pqc.netlify.app`: function v2 dùng lại `src/`, Radar dùng snapshot watchlist vì function không có ổ đĩa bền. Runtime Node 24 / OpenSSL 3.5.9 đã đủ cho X25519MLKEM768.
 - **Sửa phân loại lỗi DNS** trên Lambda (bẫy 12).
 - **Repo GitHub chuyển sang public:** yêu cầu của chủ dự án.
+
+## 2026-12-08 — Phiên bản 1.1.1 (theo yêu cầu chủ dự án)
+
+- **Tiêu đề "Cuộc tấn công đã bắt đầu, chỉ là chưa mở khoá" cố định 2 dòng**, cụm chữ màu nằm trọn một dòng (`.h2--lines`, cỡ chữ co theo bề rộng; đã đo không tràn từ 320px đến 1920px).
+- **Sửa mẫu nginx trong tab Kiến thức và khuyến nghị `enforced`:** dùng dấu `/` tách bậc để máy chủ chủ động đòi PQ. Lý do: mẫu cũ dùng `:` chỉ đạt "hỗ trợ", tự trượt phép thử "ép PQ" của chính công cụ (bẫy 15).
